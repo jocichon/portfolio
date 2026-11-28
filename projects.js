@@ -249,6 +249,97 @@ const PROJECTS = [
             "precursor to Mirror or Self-Portrait.",
     },
     {
+        id: "revealing-artificiality",
+        title: "Revealing Artificiality: Using Structural Distribution Patterns to Detect LLM-Generated Paraphrases",
+        summary:
+            "A study of whether structure, not meaning, gives away " +
+            "AI-generated paraphrases. On the PADBen benchmark, LLM " +
+            "paraphrases cluster in narrow length ranges that rewriting " +
+            "amplifies rather than hides. Structure-first cascades combining " +
+            "a word-count histogram, TF-IDF, and a CNN reach a ROC-AUC of " +
+            "about 0.86.",
+        overview: [
+            "Paraphrasing is widely assumed to help AI-generated text evade " +
+                "detectors, and recent detection work focuses on semantic and " +
+                "embedding-based methods. This project asks whether simple " +
+                "structural signals, such as word-count distributions, can " +
+                "still separate human paraphrases from LLM paraphrases. It " +
+                "uses PADBen (Paraphrase Attack Detection Benchmark), a " +
+                "dataset from the GenAI Research Lab at Khoury College.",
+            "Exploratory analysis showed that human paraphrases form a " +
+                "stable, roughly bell-shaped word-count distribution, while " +
+                "LLM paraphrases cluster in narrow length ranges with rare, " +
+                "extreme outliers. Repeated LLM paraphrasing amplifies these " +
+                "machine-specific artifacts instead of hiding them. A " +
+                "histogram classifier using word count alone reached a ROC-AUC " +
+                "of 0.716: informative across the population, but too " +
+                "uncertain to classify single samples on its own.",
+            "Baselines compared structural (word-count histogram), lexical " +
+                "(TF-IDF with logistic regression and a calibrated linear " +
+                "SVM), semantic (SBERT), and sequential (CNN) signals. " +
+                "Semantic embeddings underperformed because paraphrasing " +
+                "preserves meaning by design. The final design is a " +
+                "confidence-aware cascade: a cheap structural stage handles " +
+                "confident cases and passes uncertain ones to more expensive " +
+                "models. A referee stacking model combining the histogram, " +
+                "TF-IDF, and CNN outputs performed best, with a ROC-AUC of " +
+                "about 0.86.",
+        ],
+        categories: ["Research", "NLP", "Machine Learning"],
+        start: "2025-10",
+        end: "2025-12",
+        role: "",
+        contribution: "",
+        technologies: [
+            "Python",
+            "scikit-learn",
+            "TensorFlow / Keras",
+            "PyTorch",
+            "Sentence-Transformers",
+            "pandas",
+            "NumPy",
+            "SciPy",
+            "Matplotlib",
+            "Jupyter",
+        ],
+        methods: [
+            "Exploratory Data Analysis",
+            "Feature Engineering",
+            "Cascade Classification",
+            "Ensemble Learning",
+        ],
+        deliverables: [
+            {
+                label: "Paper (PDF)",
+                href: "https://github.com/jocichon/revealing_artificiality/blob/main/project_final/Revealing_Artificiality_JoCichon.pdf",
+            },
+            {
+                label: "Presentation slides (PPTX)",
+                href: "https://github.com/jocichon/revealing_artificiality/blob/main/project_final/Detecting%20Paraphrase%20Attacks%20in%20AI-Generated%20Text_final.pptx",
+            },
+        ],
+        thumbnail: {
+            src: "images/revealing-artificiality/word-count-thumb.webp",
+            alt: "Histogram of word counts: LLM paraphrases cluster at " +
+                "shorter lengths than human paraphrases",
+        },
+        headerImage: {
+            src: "images/revealing-artificiality/word-count-distributions.webp",
+            alt: "Word-count distributions for human and LLM paraphrases. " +
+                "Left: zoomed view showing LLM paraphrases clustered at " +
+                "shorter lengths. Right: full LLM range with rare long outliers.",
+        },
+        assets: {},
+        code: {
+            repo: "https://github.com/jocichon/revealing_artificiality",
+        },
+        reflection: "",
+        notes:
+            "Course project for CS6120 Natural Language Processing, " +
+            "Northeastern University, Fall 2025. Uses the PADBen benchmark " +
+            "dataset developed by the GenAI Research Lab at Khoury College.",
+    },
+    {
         id: "aurafx",
         title: "AuraFx",
         summary:
