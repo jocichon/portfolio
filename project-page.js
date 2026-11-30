@@ -4,10 +4,11 @@
  * Author:      Jo Cichon
  * Description: Renders project.html for the project named by the ?id=
  *              query parameter. Every project uses the same layout:
- *              header (title, role, dates, categories, image), a code
- *              access notice (repo link, or restricted with demos on
- *              request), then Overview, My Contribution, Technologies &
- *              Methods, Deliverables, Assets, and Reflection. Sections whose
+ *              header (title, role, dates, categories, image),
+ *              Deliverables (videos and live pages featured first, then
+ *              documents), Overview, My Contribution, Technologies &
+ *              Methods, Assets, Reflection, and Code last (GitHub link, or
+ *              a private notice with demos on request). Sections whose
  *              fields are empty are left out. The back link returns to
  *              this project's card on the listing. Gallery images link
  *              to their full-size files.
@@ -93,38 +94,32 @@ document.addEventListener("DOMContentLoaded", () => {
     }
     main.append(header);
 
-    /* ---------- Code access notice ---------- */
+    /* ---------- Deliverables (featured right under the header) ---------- */
 
-    const DEMO_CONTACT = "https://www.linkedin.com/in/jo-cichon/";
+    // Videos and live pages are featured as buttons; documents follow as a list.
+    const isFeatured = (href) =>
+        /^https:\/\/(www\.)?(youtu\.be|youtube\.com)\//.test(href) ||
+        /^https:\/\/[^/]+\.github\.io\//.test(href);
 
-    if (project.code) {
-        const { repo, repoLabel, demo, demoLabel, restricted, reason } = project.code;
-        const notice = el("aside", "code-access");
-        notice.setAttribute("aria-label", "Code access");
-
-        if (repo || demo) {
-            const p = el("p");
-            p.append(el("strong", null, "Code: "));
-            if (repo) p.append(link(repoLabel || "View source on GitHub", repo));
-            if (repo && demo) p.append(document.createTextNode(" · "));
-            if (demo) p.append(link(demoLabel || "Live demo", demo));
-            notice.append(p);
+    if (has(project.deliverables)) {
+        const featured = project.deliverables.filter((d) => d.href && isFeatured(d.href));
+        const documents = project.deliverables.filter((d) => !featured.includes(d));
+        const parts = [];
+        if (has(featured)) {
+            const row = el("ul", "featured-links");
+            featured.forEach((item) => {
+                const li = el("li");
+                const a = link(item.label, item.href);
+                a.classList.add("featured-link");
+                li.append(a);
+                row.append(li);
+            });
+            parts.push(row);
         }
-
-        if (restricted) {
-            notice.classList.add("code-access--restricted");
-            const p = el("p");
-            p.append(el("strong", null, "Code restricted: "));
-            const why = reason ? ` ${reason.replace(/\.?$/, ".")}` : "";
-            p.append(document.createTextNode(
-                `The source isn't public due to ownership.${why} ` +
-                "A live demo is available on request: "));
-            p.append(link("contact me on LinkedIn", DEMO_CONTACT));
-            p.append(document.createTextNode("."));
-            notice.append(p);
-        }
-
-        main.append(notice);
+        if (has(documents)) parts.push(linkList(documents));
+        const deliverables = section("deliverables", "Deliverables", ...parts);
+        deliverables.classList.add("detail-deliverables");
+        main.append(deliverables);
     }
 
     /* ---------- Sections (fixed order; empty ones omitted) ---------- */
@@ -150,10 +145,6 @@ document.addEventListener("DOMContentLoaded", () => {
             return group;
         });
         main.append(section("tech", "Technologies & Methods", ...groups));
-    }
-
-    if (has(project.deliverables)) {
-        main.append(section("deliverables", "Deliverables", linkList(project.deliverables)));
     }
 
     // Assets: gallery of images (the header image is not repeated),
@@ -189,5 +180,24 @@ document.addEventListener("DOMContentLoaded", () => {
 
     if (has(project.reflection)) {
         main.append(section("reflection", "Reflection", paragraphs(project.reflection)));
+    }
+
+    /* ---------- Code (last): GitHub link, or private notice ---------- */
+
+    const DEMO_CONTACT = "https://www.linkedin.com/in/jo-cichon/";
+
+    if (project.code) {
+        const { repo, repoLabel, restricted, reason } = project.code;
+        const p = el("p");
+        if (repo) {
+            p.append(link(repoLabel || "View source on GitHub", repo));
+        } else if (restricted) {
+            const why = reason ? ` ${reason.replace(/\.?$/, ".")}` : "";
+            p.append(document.createTextNode(
+                `The code is private.${why} A demo is available on request: `));
+            p.append(link("contact me on LinkedIn", DEMO_CONTACT));
+            p.append(document.createTextNode("."));
+        }
+        if (p.childNodes.length) main.append(section("code", "Code", p));
     }
 });

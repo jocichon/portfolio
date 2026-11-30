@@ -39,23 +39,24 @@
  *   technologies  string[]  Tools, languages, frameworks, services.
  *   methods       string[]  Practices and techniques. Displayed together
  *                           with technologies, stored separately.
- *   deliverables  object[]  What the project produced.
- *                           { label: string, href?: string }
+ *   deliverables  object[]  What the project produced, shown right under
+ *                           the header. { label: string, href?: string }
+ *                           YouTube and *.github.io links are featured as
+ *                           buttons; everything else is listed below.
  *   assets        object    Supporting media, each list optional:
  *     images      object[]  { src: string, alt: string, caption?: string }
  *     files       object[]  { label: string, href: string }
  *     links       object[]  { label: string, href: string }
- *   code          object    Code access notice on the detail page:
- *     repo        string    Public repository URL ("View source").
+ *   code          object    Code section, last on the detail page. Only
+ *                           GitHub links; videos and live pages belong
+ *                           in deliverables.
+ *     repo        string    Public repository URL.
  *     repoLabel   string    Optional link text for repo. Defaults to
  *                           "View source on GitHub".
- *     demo        string    Live demo URL, if one is public.
- *     demoLabel   string    Optional link text for demo. Defaults to
- *                           "Live demo".
- *     restricted  boolean   true when the code can't be shared; shows
- *                           that demos are available on request.
- *     reason      string    Optional: why it's restricted (ownership).
- *                           Omit code entirely to show no notice.
+ *     restricted  boolean   true when the code is private; says a demo
+ *                           is available on request.
+ *     reason      string    Optional: why it's private.
+ *                           Omit code entirely to show no section.
  *   notes         string    Context such as advisors or venues; shown
  *                           at the end of the Overview.
  *   reflection    string | string[]
@@ -165,8 +166,7 @@ const PROJECTS = [
         },
         assets: {},
         code: {
-            demo: "https://youtu.be/YztBxZZ295Q",
-            demoLabel: "Watch the final presentation",
+            restricted: true,
         },
         reflection: "",
         notes:
@@ -237,8 +237,6 @@ const PROJECTS = [
         assets: {},
         code: {
             repo: "https://github.com/jocichon/mirror-v-selfportrait",
-            demo: "https://jocichon.github.io/mirror-v-selfportrait/",
-            demoLabel: "Interactive companion page",
         },
         reflection: "",
         notes:
@@ -314,8 +312,6 @@ const PROJECTS = [
         code: {
             repo: "https://github.com/jocichon/mirror-v-selfportrait/tree/main/phenom-to-existential",
             repoLabel: "Project files on GitHub",
-            demo: "https://youtu.be/bQkbAbc3ZDI",
-            demoLabel: "Watch the presentation",
         },
         reflection: "",
         notes:
@@ -497,8 +493,6 @@ const PROJECTS = [
         },
         code: {
             repo: "https://github.com/jocichon/aurafx",
-            demo: "https://jocichon.github.io/aurafx/",
-            demoLabel: "Try AuraFx in your browser",
         },
         reflection: [
             "AuraFx is a project idea I've had for a while, and it was " +
@@ -582,8 +576,6 @@ const PROJECTS = [
         },
         code: {
             repo: "https://github.com/jocichon/cichon-cv-tutorials/tree/main/median-filter",
-            demo: "https://jocichon.github.io/cichon-cv-tutorials/median-filter/interactive-filter-tool/",
-            demoLabel: "Try the interactive filter tool",
         },
         reflection: [
             "Preparing this tutorial required me to move beyond " +
@@ -635,10 +627,6 @@ const PROJECTS = [
                 label: "Tutorial video",
                 href: "https://youtu.be/0IIiirhxZrE",
             },
-            {
-                label: "Illustrations",
-                href: "https://github.com/jocichon/cichon-cv-tutorials/tree/main/classical-filters-to-cnns/illustrations",
-            },
         ],
         thumbnail: {
             src: "images/filters-to-cnns/gabor-thumb.webp",
@@ -677,8 +665,6 @@ const PROJECTS = [
         code: {
             repo: "https://github.com/jocichon/cichon-cv-tutorials/tree/main/classical-filters-to-cnns",
             repoLabel: "Illustrations on GitHub",
-            demo: "https://youtu.be/0IIiirhxZrE",
-            demoLabel: "Watch the tutorial",
         },
         reflection: [
             "I could have made a tutorial just on Gabor filters, but I " +
@@ -784,9 +770,7 @@ const PROJECTS = [
         },
         code: {
             restricted: true,
-            reason:
-                "It was built for the Indigenous Student Success Center, " +
-                "and its repository is private.",
+            reason: "It was built for the Indigenous Student Success Center.",
         },
         reflection: "",
         notes:
@@ -903,8 +887,6 @@ const PROJECTS = [
         },
         code: {
             repo: "https://github.com/jocichon/gamily",
-            demo: "https://jocichon.github.io/gamily/prototypes/interactive/",
-            demoLabel: "Try the interactive prototype",
         },
         reflection: [
             "Developing Gamily was as much an exercise in navigating my own " +

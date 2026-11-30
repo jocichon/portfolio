@@ -447,9 +447,8 @@ body {
     color: var(--color-subheading);
 }
 
-/* Code access notice under the header: repo link or restricted */
-.code-access {
-    margin-top: 1.5rem;
+/* Deliverables, right under the header: featured buttons, then documents */
+.detail-deliverables {
     padding: 0.9rem 1.1rem;
 
     background: var(--color-card);
@@ -458,16 +457,34 @@ body {
     border-radius: 8px;
 }
 
-.code-access p {
-    margin: 0;
+.featured-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+    margin: 0.5rem 0 0;
+    padding: 0;
+    list-style: none;
 }
 
-.code-access p + p {
-    margin-top: 0.4rem;
+.project-detail .featured-link {
+    display: inline-block;
+    padding: 0.5rem 1rem;
+
+    background: var(--color-accent-hover);
+    color: #fff;
+    border-radius: 6px;
+    font-weight: 600;
+    text-decoration: none;
 }
 
-.code-access--restricted {
-    border-left-color: var(--color-subheading);
+.project-detail .featured-link:hover,
+.project-detail .featured-link:focus-visible {
+    background: var(--color-text);
+    text-decoration: underline;
+}
+
+.featured-links + .detail-links {
+    margin-top: 0.9rem;
 }
 
 .detail-notes {
