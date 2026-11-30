@@ -515,52 +515,41 @@ const PROJECTS = [
         notes: "",
     },
     {
-        id: "cv-tutorials",
-        title: "Teaching Computer Vision: Tutorials and Interactive Tools",
+        id: "median-filter-tutorial",
+        title: "Understanding Median Filters: Tutorial and Interactive Tool",
         summary:
-            "Two tutorials that explain computer vision to learners: a " +
-            "median filter lesson with an interactive tool that shows " +
-            "every pixel calculation, and a whiteboard-animation video " +
-            "tracing the path from hand-crafted filters to CNNs.",
+            "A tutorial on why the median filter removes salt-and-pepper " +
+            "noise while keeping edges sharp, with an interactive web tool " +
+            "that shows every pixel calculation step by step.",
         overview: [
-            "These tutorials are about making technical ideas clear to " +
-                "people who are learning them. Each one is built around " +
-                "visuals and step-by-step examples rather than equations " +
-                "alone.",
-            "Understanding Median Filters for Salt-and-Pepper Noise Removal " +
-                "explains how image filters are organized, the difference " +
-                "between linear and nonlinear filters, and why the median " +
-                "filter removes impulse noise while keeping edges sharp. " +
-                "Alongside the video and slides, I built an interactive " +
-                "web tool. Its pixel calculator shows exactly how mean, " +
-                "Gaussian, Sobel, and median filters compute a new pixel " +
-                "value, and its filter demo adds salt-and-pepper noise to " +
-                "a grid so learners can compare filters themselves. A " +
-                "Python and OpenCV program generates the comparison images " +
-                "from real photos.",
-            "From Classical Filters to Convolutional Neural Networks is a " +
-                "whiteboard-animation video made in VideoScribe. It moves " +
-                "from Sobel, Gaussian, and median filters to Gabor filters " +
-                "as a bridge to biologically inspired vision, through the " +
-                "visual cortex hierarchy that inspired CNNs, to how CNNs " +
-                "learn their own features, and ends with research that " +
-                "builds frozen Gabor filters into CNNs.",
+            "This tutorial teaches the median filter to learners who are " +
+                "new to image processing. It explains how image filters are " +
+                "organized, the difference between linear and nonlinear " +
+                "filters, how the median filter works, when it is most " +
+                "effective, and where it falls short.",
+            "To make the mechanics visible, I built an interactive web " +
+                "tool. Its pixel calculator lets learners enter a small " +
+                "neighborhood of pixel values and see exactly how mean, " +
+                "Gaussian, Sobel, and median filters compute a new value, " +
+                "including the sorted list behind the median. Its filter " +
+                "demo adds salt-and-pepper noise to a larger grid so " +
+                "learners can watch a mean filter smear the noise while a " +
+                "median filter removes it.",
+            "A small Python and OpenCV program adds noise to real photos " +
+                "and applies mean and median filters side by side. It " +
+                "generated the comparison images in the video and slides, " +
+                "and it works as a learning tool in its own right.",
         ],
         categories: ["Computer Vision"],
-        start: "2026-03",
-        end: "2026-05",
+        start: "",
+        end: "2026-03",
         role: "Author",
         contribution: "Solo project.",
-        technologies: ["JavaScript", "HTML", "CSS", "Python", "OpenCV", "VideoScribe"],
-        methods: [
-            "Instructional Design",
-            "Interactive Visualization",
-            "Scriptwriting",
-            "Visual Explanation",
-        ],
+        technologies: ["JavaScript", "HTML", "CSS", "Python", "OpenCV"],
+        methods: ["Instructional Design", "Interactive Visualization", "Visual Explanation"],
         deliverables: [
             {
-                label: "Median Filters video",
+                label: "Tutorial video",
                 href: "https://youtu.be/Ie1TU3EFY7A",
             },
             {
@@ -568,70 +557,138 @@ const PROJECTS = [
                 href: "https://jocichon.github.io/cichon-cv-tutorials/median-filter/interactive-filter-tool/",
             },
             {
-                label: "Median filter slides (PDF)",
+                label: "Slides (PDF)",
                 href: "https://github.com/jocichon/cichon-cv-tutorials/blob/main/median-filter/docs/Median_Filter_Slides.pdf",
-            },
-            {
-                label: "Classical filters to CNNs: script and illustrations",
-                href: "https://github.com/jocichon/cichon-cv-tutorials/tree/main/classical-filters-to-cnns",
             },
         ],
         thumbnail: {
-            src: "images/cv-tutorials/tutorials-thumb.webp",
+            src: "images/median-filter/filter-demo-thumb.webp",
             alt: "A pixel grid with salt-and-pepper noise beside the clean " +
                 "grid produced by a median filter",
         },
         headerImage: {
-            src: "images/cv-tutorials/tutorials-header.webp",
-            alt: "The pixel calculator showing a median filter calculation, " +
-                "a Gabor filter illustration, and a diagram of the visual " +
-                "cortex hierarchy",
+            src: "images/median-filter/pixel-calculator.webp",
+            alt: "The pixel calculator: a 3 by 3 neighborhood, its filtered " +
+                "values, and the sorted values used to find the median",
         },
         assets: {
             images: [
                 {
-                    src: "images/cv-tutorials/pixel-calculator.webp",
-                    alt: "Pixel calculator: a 3 by 3 neighborhood, its filtered values, and the sorted values used to find the median",
-                    caption: "Pixel calculator",
-                },
-                {
-                    src: "images/cv-tutorials/filter-demo-salt-pepper.webp",
+                    src: "images/median-filter/filter-demo-salt-pepper.webp",
                     alt: "Filter demo: a grid with salt-and-pepper noise and the median-filtered result",
                     caption: "Filter demo with salt-and-pepper noise",
                 },
+            ],
+        },
+        code: {
+            repo: "https://github.com/jocichon/cichon-cv-tutorials/tree/main/median-filter",
+            demo: "https://jocichon.github.io/cichon-cv-tutorials/median-filter/interactive-filter-tool/",
+            demoLabel: "Try the interactive filter tool",
+        },
+        reflection: [
+            "Preparing this tutorial required me to move beyond " +
+                "understanding the algorithm to focusing on how to explain " +
+                "it clearly to someone else. Building the interactive tool " +
+                "deepened my own understanding of spatial filters: seeing " +
+                "pixel neighborhoods update in real time made sliding " +
+                "windows and local computations far more intuitive.",
+            "I spent far more time on this project than I planned. I found " +
+                "the process so rewarding that I kept wanting to add to it, " +
+                "and while I struggled with scope and time management, the " +
+                "result is something that will stay useful to me.",
+        ],
+        notes: "",
+    },
+    {
+        id: "filters-to-cnns-tutorial",
+        title: "From Classical Filters to Convolutional Neural Networks",
+        summary:
+            "A whiteboard-animation tutorial on the shift from filters " +
+            "people design by hand to features networks learn from data, " +
+            "with Gabor filters and the visual cortex as the bridge.",
+        overview: [
+            "This tutorial explains one of the most important conceptual " +
+                "shifts in computer vision for learners who know the basics " +
+                "of image filtering. I made it as a whiteboard animation in " +
+                "VideoScribe, with illustrations designed to carry each " +
+                "idea visually.",
+            "It starts with hand-crafted filters such as Sobel, Gaussian, " +
+                "and median: interpretable and predictable, but limited to " +
+                "features we already know how to describe. Gabor filters, a " +
+                "sine wave inside a Gaussian envelope tuned to an " +
+                "orientation and frequency, bridge to biologically inspired " +
+                "vision because they resemble neurons in the primary visual " +
+                "cortex. From there the tutorial follows the visual cortex " +
+                "hierarchy that inspired CNNs, explains how CNNs learn their " +
+                "own features through backpropagation, and ends with " +
+                "research that builds frozen Gabor filters into CNNs.",
+        ],
+        categories: ["Computer Vision"],
+        start: "",
+        end: "2026-05",
+        role: "Author",
+        contribution: "Solo project.",
+        technologies: ["VideoScribe"],
+        methods: ["Instructional Design", "Scriptwriting", "Visual Explanation"],
+        deliverables: [
+            {
+                label: "Script",
+                href: "https://github.com/jocichon/cichon-cv-tutorials/blob/main/classical-filters-to-cnns/script.md",
+            },
+            {
+                label: "Illustrations",
+                href: "https://github.com/jocichon/cichon-cv-tutorials/tree/main/classical-filters-to-cnns/illustrations",
+            },
+        ],
+        thumbnail: {
+            src: "images/filters-to-cnns/gabor-thumb.webp",
+            alt: "Illustration of a Gabor filter: a sine wave combined with a " +
+                "Gaussian envelope",
+        },
+        headerImage: {
+            src: "images/filters-to-cnns/06-visual-cortex-hierarchy.webp",
+            alt: "Illustration of the visual cortex hierarchy from the retina " +
+                "through V1, V2, and V4 to the inferotemporal cortex",
+        },
+        assets: {
+            images: [
                 {
-                    src: "images/cv-tutorials/06-visual-cortex-hierarchy.webp",
-                    alt: "Illustration of the visual cortex hierarchy from V1 to the inferotemporal cortex",
-                    caption: "Visual cortex hierarchy",
+                    src: "images/filters-to-cnns/02-classical-filters.webp",
+                    alt: "Sobel, Gaussian, and median filters applied to an image",
+                    caption: "Hand-crafted filters",
                 },
                 {
-                    src: "images/cv-tutorials/07-how-cnns-learn.webp",
+                    src: "images/filters-to-cnns/03-classical-limitations.webp",
+                    alt: "Illustration of the limits of hand-crafted filters for recognizing objects",
+                    caption: "Limits of hand-crafted filters",
+                },
+                {
+                    src: "images/filters-to-cnns/07-how-cnns-learn.webp",
                     alt: "Illustrated overview of how CNNs learn layered feature representations",
                     caption: "How CNNs learn",
                 },
                 {
-                    src: "images/cv-tutorials/09-cnn-with-frozen-gabor-filters.webp",
+                    src: "images/filters-to-cnns/09-cnn-with-frozen-gabor-filters.webp",
                     alt: "Diagram of a CNN whose first layer uses frozen Gabor filters",
                     caption: "CNN with frozen Gabor filters",
                 },
             ],
         },
         code: {
-            repo: "https://github.com/jocichon/cichon-cv-tutorials",
-            demo: "https://jocichon.github.io/cichon-cv-tutorials/median-filter/interactive-filter-tool/",
-            demoLabel: "Try the interactive filter tool",
+            repo: "https://github.com/jocichon/cichon-cv-tutorials/tree/main/classical-filters-to-cnns",
+            repoLabel: "Script and illustrations on GitHub",
         },
         reflection: [
-            "Preparing these tutorials required me to move beyond " +
-                "understanding an algorithm to focusing on how to explain " +
-                "it clearly to someone else. Building the interactive tool " +
-                "deepened my own understanding of spatial filters: seeing " +
-                "pixel neighborhoods update in real time made sliding " +
-                "windows far more intuitive.",
-            "It was challenging to know how deep to go into any one " +
-                "idea. I wanted to keep the CNN tutorial balanced, but that " +
-                "left some parts feeling only half-explained. My original " +
-                "script was over 25 minutes long!",
+            "I could have made a tutorial just on Gabor filters, but I " +
+                "wanted to show the evolution from classical filters to " +
+                "CNNs, and it gave me a better idea of how CNNs work " +
+                "overall. I am particularly fascinated by the crossover in " +
+                "the limits of our understanding of CNNs and the visual " +
+                "cortex.",
+            "It was challenging to know how deep to go into any one idea. " +
+                "I wanted to keep it balanced, but that left some parts " +
+                "feeling only half-explained. My original script was over " +
+                "25 minutes long!",
         ],
         notes: "",
     },
