@@ -820,14 +820,6 @@ const PROJECTS = [
                 label: "Annotated wireframes (PDF)",
                 href: "https://github.com/jocichon/gamily/blob/main/docs/design/Gamily_Wireframes.pdf",
             },
-            {
-                label: "Mid-semester prototype and user testing report (PDF)",
-                href: "https://github.com/jocichon/gamily/blob/main/docs/reports/Mid-Semester_Prototype.pdf",
-            },
-            {
-                label: "Final reflection (PDF)",
-                href: "https://github.com/jocichon/gamily/blob/main/docs/reports/Final_Reflection.pdf",
-            },
         ],
         thumbnail: {
             src: "images/gamily/prototype-thumb.webp",
