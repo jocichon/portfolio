@@ -145,6 +145,10 @@ const PROJECTS = [
                 href: "https://youtu.be/YztBxZZ295Q",
             },
             {
+                label: "Final presentation slides (PDF)",
+                href: "files/ai4hc/AI4HC-FinalPresentation.pdf",
+            },
+            {
                 label: "Showcase poster (PDF)",
                 href: "files/ai4hc/AI4HC-ShowcasePoster.pdf",
             },
