@@ -416,22 +416,223 @@ const PROJECTS = [
     },
     {
         id: "aurafx",
-        title: "AuraFx",
+        title: "AuraFx: Migraine Aura Visualization",
         summary:
-            "A real-time migraine aura simulator that applies adjustable " +
-            "visual effects to a live webcam feed.",
+            "A browser app that simulates migraine aura on a live webcam " +
+            "feed, with adjustable fortification spectra, flashes, " +
+            "scotoma, visual snow, and more, so people who experience " +
+            "aura can show others what they see.",
+        overview: [
+            "About 90% of people who experience migraine aura have visual " +
+                "symptoms, and they are hard to put into words: zigzag " +
+                "\"fortification\" patterns, flashing lights, shimmering, " +
+                "blind spots, and distorted color. AuraFx lets someone " +
+                "recreate their aura on a live camera view and adjust it " +
+                "until it matches what they see, so they can show it to " +
+                "family, friends, or a healthcare provider.",
+            "Each webcam frame is drawn to an HTML5 canvas and passes " +
+                "through two stages. Pixel effects modify the image data " +
+                "directly: scotoma, vertical color distortion, light " +
+                "sensitivity, desaturation, shimmer, and visual snow. " +
+                "Overlay effects then draw procedural artifacts on top: " +
+                "expanding fortification arcs with jagged, color-separated " +
+                "edges, and randomized flashes. Presets recreate a classic " +
+                "aura or less common color-banding distortions, and a " +
+                "snapshot button saves the current view.",
+            "The interface uses a muted, migraine-friendly palette and a " +
+                "mobile-first layout. Video is processed entirely in the " +
+                "browser and never uploaded. AuraFx began as a C++ and " +
+                "OpenCV prototype with trackbar controls, which is " +
+                "included in the repository.",
+        ],
         categories: ["Applications", "Computer Vision"],
         start: "",
-        end: "",
-        role: "",
-        contribution: "",
-        technologies: ["C++", "OpenCV", "CMake"],
-        methods: ["Computer Vision", "UX Design", "Accessibility"],
-        deliverables: [],
-        assets: {
-            images: [{ src: "images/aurafx-placeholder.png", alt: "AuraFx screenshot" }],
+        end: "2026-05",
+        role: "Creator, Designer, and Developer",
+        contribution: "Solo project.",
+        technologies: ["JavaScript", "HTML5 Canvas", "CSS", "C++", "OpenCV", "CMake"],
+        methods: [
+            "Real-Time Image Processing",
+            "Procedural Graphics",
+            "Human-Centered Design",
+            "Accessibility",
+        ],
+        deliverables: [
+            {
+                label: "Live app (allow camera access)",
+                href: "https://jocichon.github.io/aurafx/",
+            },
+            {
+                label: "Demo video",
+                href: "https://youtu.be/1EmdHQWXYuY",
+            },
+            {
+                label: "Slides (PDF)",
+                href: "https://github.com/jocichon/aurafx/blob/main/docs/AuraFx_Slides.pdf",
+            },
+        ],
+        thumbnail: {
+            src: "images/aurafx/classic-thumb.webp",
+            alt: "A camera view of a cat on a shelf with a pink zigzag " +
+                "fortification arc drawn over it",
         },
-        reflection: "",
+        headerImage: {
+            src: "images/aurafx/app-classic.webp",
+            alt: "AuraFx with the Classic Aura preset: a live camera view " +
+                "with a fortification arc, beside sliders for each effect",
+        },
+        assets: {
+            images: [
+                {
+                    src: "images/aurafx/app-distortions.webp",
+                    alt: "AuraFx with the Distortions preset applied to the camera view",
+                    caption: "Distortions preset",
+                },
+                {
+                    src: "images/aurafx/app-mobile.webp",
+                    alt: "AuraFx on a phone-sized screen, with the controls below the camera view",
+                    caption: "Mobile layout",
+                },
+            ],
+        },
+        code: {
+            repo: "https://github.com/jocichon/aurafx",
+            demo: "https://jocichon.github.io/aurafx/",
+            demoLabel: "Try AuraFx in your browser",
+        },
+        reflection: [
+            "AuraFx is a project idea I've had for a while, and it was " +
+                "great to bring it to life. I learned to build overlay " +
+                "effects, which I hadn't implemented before, and brushed up " +
+                "on JavaScript.",
+            "I struggled with magic numbers: the filter and overlay " +
+                "algorithms have many constants, each specific to its place " +
+                "in a function, so against my normal practice I left many " +
+                "of them inline. A future direction is an LLM agent inside " +
+                "the app that lets people describe their aura and applies " +
+                "matching filters.",
+        ],
+        notes: "",
+    },
+    {
+        id: "cv-tutorials",
+        title: "Teaching Computer Vision: Tutorials and Interactive Tools",
+        summary:
+            "Two tutorials that explain computer vision to learners: a " +
+            "median filter lesson with an interactive tool that shows " +
+            "every pixel calculation, and a whiteboard-animation video " +
+            "tracing the path from hand-crafted filters to CNNs.",
+        overview: [
+            "These tutorials are about making technical ideas clear to " +
+                "people who are learning them. Each one is built around " +
+                "visuals and step-by-step examples rather than equations " +
+                "alone.",
+            "Understanding Median Filters for Salt-and-Pepper Noise Removal " +
+                "explains how image filters are organized, the difference " +
+                "between linear and nonlinear filters, and why the median " +
+                "filter removes impulse noise while keeping edges sharp. " +
+                "Alongside the video and slides, I built an interactive " +
+                "web tool. Its pixel calculator shows exactly how mean, " +
+                "Gaussian, Sobel, and median filters compute a new pixel " +
+                "value, and its filter demo adds salt-and-pepper noise to " +
+                "a grid so learners can compare filters themselves. A " +
+                "Python and OpenCV program generates the comparison images " +
+                "from real photos.",
+            "From Classical Filters to Convolutional Neural Networks is a " +
+                "whiteboard-animation video made in VideoScribe. It moves " +
+                "from Sobel, Gaussian, and median filters to Gabor filters " +
+                "as a bridge to biologically inspired vision, through the " +
+                "visual cortex hierarchy that inspired CNNs, to how CNNs " +
+                "learn their own features, and ends with research that " +
+                "builds frozen Gabor filters into CNNs.",
+        ],
+        categories: ["Computer Vision"],
+        start: "2026-03",
+        end: "2026-05",
+        role: "Author",
+        contribution: "Solo project.",
+        technologies: ["JavaScript", "HTML", "CSS", "Python", "OpenCV", "VideoScribe"],
+        methods: [
+            "Instructional Design",
+            "Interactive Visualization",
+            "Scriptwriting",
+            "Visual Explanation",
+        ],
+        deliverables: [
+            {
+                label: "Median Filters video",
+                href: "https://youtu.be/Ie1TU3EFY7A",
+            },
+            {
+                label: "Interactive filter tool",
+                href: "https://jocichon.github.io/cichon-cv-tutorials/median-filter/interactive-filter-tool/",
+            },
+            {
+                label: "Median filter slides (PDF)",
+                href: "https://github.com/jocichon/cichon-cv-tutorials/blob/main/median-filter/docs/Median_Filter_Slides.pdf",
+            },
+            {
+                label: "Classical filters to CNNs: script and illustrations",
+                href: "https://github.com/jocichon/cichon-cv-tutorials/tree/main/classical-filters-to-cnns",
+            },
+        ],
+        thumbnail: {
+            src: "images/cv-tutorials/tutorials-thumb.webp",
+            alt: "A pixel grid with salt-and-pepper noise beside the clean " +
+                "grid produced by a median filter",
+        },
+        headerImage: {
+            src: "images/cv-tutorials/tutorials-header.webp",
+            alt: "The pixel calculator showing a median filter calculation, " +
+                "a Gabor filter illustration, and a diagram of the visual " +
+                "cortex hierarchy",
+        },
+        assets: {
+            images: [
+                {
+                    src: "images/cv-tutorials/pixel-calculator.webp",
+                    alt: "Pixel calculator: a 3 by 3 neighborhood, its filtered values, and the sorted values used to find the median",
+                    caption: "Pixel calculator",
+                },
+                {
+                    src: "images/cv-tutorials/filter-demo-salt-pepper.webp",
+                    alt: "Filter demo: a grid with salt-and-pepper noise and the median-filtered result",
+                    caption: "Filter demo with salt-and-pepper noise",
+                },
+                {
+                    src: "images/cv-tutorials/06-visual-cortex-hierarchy.webp",
+                    alt: "Illustration of the visual cortex hierarchy from V1 to the inferotemporal cortex",
+                    caption: "Visual cortex hierarchy",
+                },
+                {
+                    src: "images/cv-tutorials/07-how-cnns-learn.webp",
+                    alt: "Illustrated overview of how CNNs learn layered feature representations",
+                    caption: "How CNNs learn",
+                },
+                {
+                    src: "images/cv-tutorials/09-cnn-with-frozen-gabor-filters.webp",
+                    alt: "Diagram of a CNN whose first layer uses frozen Gabor filters",
+                    caption: "CNN with frozen Gabor filters",
+                },
+            ],
+        },
+        code: {
+            repo: "https://github.com/jocichon/cichon-cv-tutorials",
+            demo: "https://jocichon.github.io/cichon-cv-tutorials/median-filter/interactive-filter-tool/",
+            demoLabel: "Try the interactive filter tool",
+        },
+        reflection: [
+            "Preparing these tutorials required me to move beyond " +
+                "understanding an algorithm to focusing on how to explain " +
+                "it clearly to someone else. Building the interactive tool " +
+                "deepened my own understanding of spatial filters: seeing " +
+                "pixel neighborhoods update in real time made sliding " +
+                "windows far more intuitive.",
+            "It was challenging to know how deep to go into any one " +
+                "idea. I wanted to keep the CNN tutorial balanced, but that " +
+                "left some parts feeling only half-explained. My original " +
+                "script was over 25 minutes long!",
+        ],
         notes: "",
     },
     {
