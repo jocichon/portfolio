@@ -566,13 +566,14 @@ const PROJECTS = [
                 "games, including creating and editing each.",
         ],
         categories: ["Applications"],
-        start: "",
-        end: "",
-        role: "Designer and Developer",
+        start: "2024-04",
+        end: "present",
+        role: "Creator, Designer, and Developer",
         contribution:
-            "Solo project. I wrote the Spring Boot backend, ran the user " +
-            "testing and survey, and designed the page map, wireframes, and " +
-            "screen components that the interactive prototype implements.",
+            "Gamily is my own project, which I've developed on and off since " +
+            "April 2024. I conceived it and carried it through every stage: " +
+            "the Spring Boot backend, user research and testing, the page " +
+            "map and wireframes, and the prototypes.",
         technologies: [
             "Java",
             "Spring Boot",
