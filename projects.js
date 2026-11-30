@@ -636,10 +636,6 @@ const PROJECTS = [
                 href: "https://youtu.be/0IIiirhxZrE",
             },
             {
-                label: "Script",
-                href: "https://github.com/jocichon/cichon-cv-tutorials/blob/main/classical-filters-to-cnns/script.md",
-            },
-            {
                 label: "Illustrations",
                 href: "https://github.com/jocichon/cichon-cv-tutorials/tree/main/classical-filters-to-cnns/illustrations",
             },
@@ -680,7 +676,7 @@ const PROJECTS = [
         },
         code: {
             repo: "https://github.com/jocichon/cichon-cv-tutorials/tree/main/classical-filters-to-cnns",
-            repoLabel: "Script and illustrations on GitHub",
+            repoLabel: "Illustrations on GitHub",
             demo: "https://youtu.be/0IIiirhxZrE",
             demoLabel: "Watch the tutorial",
         },
