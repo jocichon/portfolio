@@ -7,7 +7,7 @@
  *              header (title, role, dates, categories, image),
  *              Deliverables (videos and live pages featured first, then
  *              documents), Overview, My Contribution, Technologies &
- *              Methods, Assets, Reflection, and Code last (GitHub link, or
+ *              Methods, Assets, Design Decisions, and Code last (GitHub link, or
  *              a private notice with demos on request). Sections whose
  *              fields are empty are left out. The back link returns to
  *              this project's card on the listing. Gallery images link
@@ -178,8 +178,8 @@ document.addEventListener("DOMContentLoaded", () => {
         main.append(section("assets", "Assets", ...parts));
     }
 
-    if (has(project.reflection)) {
-        main.append(section("reflection", "Reflection", paragraphs(project.reflection)));
+    if (has(project.decisions)) {
+        main.append(section("decisions", "Design Decisions", paragraphs(project.decisions)));
     }
 
     /* ---------- Code (last): GitHub link, or private notice ---------- */

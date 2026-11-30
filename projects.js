@@ -59,8 +59,9 @@
  *                           Omit code entirely to show no section.
  *   notes         string    Context such as advisors or venues; shown
  *                           at the end of the Overview.
- *   reflection    string | string[]
- *                           What you learned or would do differently.
+ *   decisions     string | string[]
+ *                           Design Decisions: choices made, their
+ *                           tradeoffs, and planned next steps.
  *
  * Rule against duplication: a file or link that IS a deliverable goes on
  * the deliverable's href only, not also in assets.
@@ -168,7 +169,7 @@ const PROJECTS = [
         code: {
             restricted: true,
         },
-        reflection: "",
+        decisions: "",
         notes:
             "Faculty advisor: Ian Gorton. Presented at the Khoury Spring " +
             "MS CS Showcase, April 2026.",
@@ -238,7 +239,7 @@ const PROJECTS = [
         code: {
             repo: "https://github.com/jocichon/mirror-v-selfportrait",
         },
-        reflection: "",
+        decisions: "",
         notes:
             "Faculty advisor: Dr. Brianna Dym. Presented at the Khoury Spring " +
             "MS CS Showcase, April 2026.",
@@ -313,7 +314,7 @@ const PROJECTS = [
             repo: "https://github.com/jocichon/mirror-v-selfportrait/tree/main/phenom-to-existential",
             repoLabel: "Project files on GitHub",
         },
-        reflection: "",
+        decisions: "",
         notes:
             "Presented at the ACM Celebration of Cascadia Women in Computing " +
             "(CWIC 2025), October 2025. Guidance from Dr. Brianna Dym. A " +
@@ -404,7 +405,7 @@ const PROJECTS = [
         code: {
             repo: "https://github.com/jocichon/revealing_artificiality",
         },
-        reflection: "",
+        decisions: "",
         notes:
             "Course project for CS6120 Natural Language Processing, " +
             "Northeastern University, Fall 2025. Uses the PADBen benchmark " +
@@ -494,17 +495,12 @@ const PROJECTS = [
         code: {
             repo: "https://github.com/jocichon/aurafx",
         },
-        reflection: [
-            "AuraFx is a project idea I've had for a while, and it was " +
-                "great to bring it to life. I learned to build overlay " +
-                "effects, which I hadn't implemented before, and brushed up " +
-                "on JavaScript.",
-            "I struggled with magic numbers: the filter and overlay " +
-                "algorithms have many constants, each specific to its place " +
-                "in a function, so against my normal practice I left many " +
-                "of them inline. A future direction is an LLM agent inside " +
-                "the app that lets people describe their aura and applies " +
-                "matching filters.",
+        decisions: [
+            "The filter and overlay algorithms have many constants, each " +
+                "specific to its place in a function, so against my normal " +
+                "practice I left many of them inline.",
+            "A future direction is an LLM agent inside the app that lets " +
+                "people describe their aura and applies matching filters.",
         ],
         notes: "",
     },
@@ -577,17 +573,12 @@ const PROJECTS = [
         code: {
             repo: "https://github.com/jocichon/cichon-cv-tutorials/tree/main/median-filter",
         },
-        reflection: [
-            "Preparing this tutorial required me to move beyond " +
-                "understanding the algorithm to focusing on how to explain " +
-                "it clearly to someone else. Building the interactive tool " +
-                "deepened my own understanding of spatial filters: seeing " +
-                "pixel neighborhoods update in real time made sliding " +
-                "windows and local computations far more intuitive.",
-            "I spent far more time on this project than I planned. I found " +
-                "the process so rewarding that I kept wanting to add to it, " +
-                "and while I struggled with scope and time management, the " +
-                "result is something that will stay useful to me.",
+        decisions: [
+            "The tutorial focuses on explaining the algorithm clearly to " +
+                "someone else, not only on how it works.",
+            "I added the interactive tool because seeing pixel " +
+                "neighborhoods update in real time makes sliding windows and " +
+                "local computations far more intuitive.",
         ],
         notes: "",
     },
@@ -666,17 +657,12 @@ const PROJECTS = [
             repo: "https://github.com/jocichon/cichon-cv-tutorials/tree/main/classical-filters-to-cnns",
             repoLabel: "Illustrations on GitHub",
         },
-        reflection: [
+        decisions: [
             "I could have made a tutorial just on Gabor filters, but I " +
-                "wanted to show the evolution from classical filters to " +
-                "CNNs, and it gave me a better idea of how CNNs work " +
-                "overall. I am particularly fascinated by the crossover in " +
-                "the limits of our understanding of CNNs and the visual " +
-                "cortex.",
-            "It was challenging to know how deep to go into any one idea. " +
-                "I wanted to keep it balanced, but that left some parts " +
-                "feeling only half-explained. My original script was over " +
-                "25 minutes long!",
+                "chose to show the evolution from classical filters to CNNs.",
+            "The main tradeoff was how deep to go into any one idea. I " +
+                "kept the coverage balanced, which left some parts only " +
+                "partly explained.",
         ],
         notes: "",
     },
@@ -772,7 +758,7 @@ const PROJECTS = [
             restricted: true,
             reason: "It was built for the Indigenous Student Success Center.",
         },
-        reflection: "",
+        decisions: "",
         notes:
             "Green River College capstone, built by a team of five for the " +
             "Indigenous Student Success Center.",
@@ -888,19 +874,17 @@ const PROJECTS = [
         code: {
             repo: "https://github.com/jocichon/gamily",
         },
-        reflection: [
-            "Developing Gamily was as much an exercise in navigating my own " +
-                "mindset as it was in writing code or designing a front end. " +
-                "I had two kinds of users, players and tournament hosts, " +
-                "while also playing designer and developer, and each role " +
-                "pulled in a different direction.",
-            "This taught me that creating an application is less about neat " +
-                "separation of concerns and more about negotiating constant " +
-                "tension. Developers want elegant, minimal solutions; " +
-                "database managers want consistency; designers want rich, " +
-                "effortless experiences. Each perspective is valid, and the " +
-                "negotiation between constraints and possibilities is what " +
-                "defines meaningful user interaction.",
+        decisions: [
+            "Gamily has two kinds of users, players and tournament hosts, " +
+                "and I was both designer and developer; each role pulled in a " +
+                "different direction.",
+            "Creating an application is less about neat separation of " +
+                "concerns and more about negotiating constant tension. " +
+                "Developers want elegant, minimal solutions; database " +
+                "managers want consistency; designers want rich, effortless " +
+                "experiences. Each perspective is valid, and the negotiation " +
+                "between constraints and possibilities is what defines " +
+                "meaningful user interaction.",
         ],
         notes:
             "Started in a Java / Spring Boot course at Green River College; " +
