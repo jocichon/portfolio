@@ -632,6 +632,10 @@ const PROJECTS = [
         methods: ["Instructional Design", "Scriptwriting", "Visual Explanation"],
         deliverables: [
             {
+                label: "Tutorial video",
+                href: "https://youtu.be/0IIiirhxZrE",
+            },
+            {
                 label: "Script",
                 href: "https://github.com/jocichon/cichon-cv-tutorials/blob/main/classical-filters-to-cnns/script.md",
             },
@@ -677,6 +681,8 @@ const PROJECTS = [
         code: {
             repo: "https://github.com/jocichon/cichon-cv-tutorials/tree/main/classical-filters-to-cnns",
             repoLabel: "Script and illustrations on GitHub",
+            demo: "https://youtu.be/0IIiirhxZrE",
+            demoLabel: "Watch the tutorial",
         },
         reflection: [
             "I could have made a tutorial just on Gabor filters, but I " +
