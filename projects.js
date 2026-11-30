@@ -141,6 +141,10 @@ const PROJECTS = [
         ],
         deliverables: [
             {
+                label: "Final presentation video",
+                href: "https://youtu.be/YztBxZZ295Q",
+            },
+            {
                 label: "Showcase poster (PDF)",
                 href: "files/ai4hc/AI4HC-ShowcasePoster.pdf",
             },
@@ -156,6 +160,10 @@ const PROJECTS = [
                 "benchmarks, and the LLM extraction pipeline",
         },
         assets: {},
+        code: {
+            demo: "https://youtu.be/YztBxZZ295Q",
+            demoLabel: "Watch the final presentation",
+        },
         reflection: "",
         notes:
             "Faculty advisor: Ian Gorton. Presented at the Khoury Spring " +
