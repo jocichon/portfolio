@@ -74,25 +74,100 @@ const PROJECTS = [
             "structured, reviewable patient data. The system transcribes " +
             "audio, extracts clinical events with an LLM, and generates shift " +
             "handover summaries, with the nurse confirming results at each step.",
+        overview: [
+            "ICU nurses spend about 17.5% of a shift in the electronic " +
+                "health record, roughly 2.1 hours of a 12-hour shift, with " +
+                "documentation the largest share. AI4HC is a prototype " +
+                "assistant that lets nurses speak their observations instead " +
+                "of typing them, then turns that speech into structured, " +
+                "reviewable patient data and shift handover summaries.",
+            "A nurse records an observation in the mobile app. The audio is " +
+                "stored and transcribed with AWS Transcribe, and Claude Haiku " +
+                "4.5 on AWS Bedrock extracts typed clinical events with " +
+                "confidence scores. Events are stored in PostgreSQL, and a " +
+                "summary service generates time-bounded handover summaries. " +
+                "RabbitMQ connects the stages asynchronously, and the full " +
+                "platform runs as Docker Compose services, with an AWS " +
+                "deployment architecture designed for the next phase.",
+            "The system keeps clinicians in control. The nurse reviews the " +
+                "transcript and confirms the extracted events, and those " +
+                "nurse-validated events, not the raw transcript, are the " +
+                "canonical source of truth. Each event carries the exact " +
+                "transcript excerpt it came from and a four-tier confidence " +
+                "score, so low-confidence events are flagged for review. Only " +
+                "session IDs travel through the message queue, keeping patient " +
+                "data out of it.",
+            "Key choices were recorded as architecture decision records and " +
+                "backed by benchmarks. Four speech-to-text services (AWS " +
+                "Transcribe, Deepgram, Google STT, and Whisper) were tested on " +
+                "clinical audio with hospital background noise; AWS Transcribe " +
+                "was selected for its accuracy on clinical terms and HIPAA " +
+                "eligibility. Claude Haiku 4.5 was selected over GPT-4o and " +
+                "Gemini for low hallucination, calibrated confidence, and " +
+                "AWS-native deployment.",
+        ],
         categories: ["Applications", "NLP", "Machine Learning"],
-        start: "",
+        start: "2026-02",
         end: "2026-04",
-        role: "",
+        role: "Project Manager",
         contribution:
-            "Built by an 11-person graduate team; I led sprint planning, " +
-            "architecture decision records, GitHub workflows, " +
-            "cross-component integration, and the showcase poster.",
+            "Project manager for an 11-person graduate team, leading the " +
+            "project from kickoff to final integration. I wrote the vision " +
+            "statement and consolidated the epics; set up the repository " +
+            "structure, branch workflow, and documentation standards; " +
+            "introduced the ADR process; and ran sprint planning in GitHub " +
+            "Projects. I coordinated integration across the frontend, " +
+            "backend, speech, and LLM teams, reviewed and merged pull " +
+            "requests through the final end-to-end integration, and produced " +
+            "the Sprint 1 presentation and the showcase poster.",
         technologies: [
             "React Native",
+            "Expo",
+            "TypeScript",
             "Spring Boot",
+            "Python",
             "RabbitMQ",
-            "AWS Transcribe",
-            "Claude Haiku 4.5 on AWS Bedrock",
             "PostgreSQL",
+            "AWS Transcribe",
+            "Amazon S3",
+            "Claude Haiku 4.5 on AWS Bedrock",
+            "Docker",
         ],
-        methods: ["Project Management", "Agile Methodologies"],
-        deliverables: [{ label: "Showcase poster" }],
+        methods: [
+            "Project Management",
+            "Agile Methodologies",
+            "Architecture Decision Records",
+            "Human-in-the-Loop Design",
+        ],
+        deliverables: [
+            {
+                label: "Final presentation video",
+                href: "https://youtu.be/YztBxZZ295Q",
+            },
+            {
+                label: "Final presentation slides (PDF)",
+                href: "files/ai4hc/AI4HC-FinalPresentation.pdf",
+            },
+            {
+                label: "Showcase poster (PDF)",
+                href: "files/ai4hc/AI4HC-ShowcasePoster.pdf",
+            },
+        ],
+        thumbnail: {
+            src: "images/ai4hc/poster-thumb.webp",
+            alt: "AI4HC showcase poster",
+        },
+        headerImage: {
+            src: "images/ai4hc/poster.webp",
+            alt: "AI4HC showcase poster: problem scale, user workflow, system " +
+                "architecture, database design, speech-to-text and LLM " +
+                "benchmarks, and the LLM extraction pipeline",
+        },
         assets: {},
+        code: {
+            demo: "https://youtu.be/YztBxZZ295Q",
+            demoLabel: "Watch the final presentation",
+        },
         reflection: "",
         notes:
             "Faculty advisor: Ian Gorton. Presented at the Khoury Spring " +
