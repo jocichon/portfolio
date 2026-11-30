@@ -91,13 +91,20 @@ const PROJECTS = [
                 "deployment architecture designed for the next phase.",
             "The system keeps clinicians in control. The nurse reviews the " +
                 "transcript and confirms the extracted events, and those " +
-                "user-validated events, not the raw transcript, are the " +
-                "canonical source of truth. Key choices were recorded as " +
-                "architecture decision records, including the speech-to-text " +
-                "service (AWS Transcribe and Whisper benchmarked on clinical " +
-                "narration with hospital noise, scored on word error rate and " +
-                "medical keyword recall), the LLM, the event system, and the " +
-                "frontend platform.",
+                "nurse-validated events, not the raw transcript, are the " +
+                "canonical source of truth. Each event carries the exact " +
+                "transcript excerpt it came from and a four-tier confidence " +
+                "score, so low-confidence events are flagged for review. Only " +
+                "session IDs travel through the message queue, keeping patient " +
+                "data out of it.",
+            "Key choices were recorded as architecture decision records and " +
+                "backed by benchmarks. Four speech-to-text services (AWS " +
+                "Transcribe, Deepgram, Google STT, and Whisper) were tested on " +
+                "clinical audio with hospital background noise; AWS Transcribe " +
+                "was selected for its accuracy on clinical terms and HIPAA " +
+                "eligibility. Claude Haiku 4.5 was selected over GPT-4o and " +
+                "Gemini for low hallucination, calibrated confidence, and " +
+                "AWS-native deployment.",
         ],
         categories: ["Applications", "NLP", "Machine Learning"],
         start: "2026-02",
@@ -132,19 +139,21 @@ const PROJECTS = [
             "Architecture Decision Records",
             "Human-in-the-Loop Design",
         ],
-        deliverables: [{ label: "Showcase poster" }],
+        deliverables: [
+            {
+                label: "Showcase poster (PDF)",
+                href: "files/ai4hc/AI4HC-ShowcasePoster.pdf",
+            },
+        ],
         thumbnail: {
-            src: "images/ai4hc/context-diagram-thumb.webp",
-            alt: "AI4HC context diagram: a healthcare provider records " +
-                "observations and requests summaries; the assistant connects " +
-                "to speech-to-text, object storage, and an identity provider",
+            src: "images/ai4hc/poster-thumb.webp",
+            alt: "AI4HC showcase poster",
         },
         headerImage: {
-            src: "images/ai4hc/deployment-architecture.webp",
-            alt: "AI4HC deployment architecture on AWS: mobile app, load " +
-                "balancer, API gateway, ingestion, STT and extraction workers " +
-                "connected by RabbitMQ, Amazon Transcribe, Amazon Bedrock, " +
-                "summary and patient data services, and PostgreSQL",
+            src: "images/ai4hc/poster.webp",
+            alt: "AI4HC showcase poster: problem scale, user workflow, system " +
+                "architecture, database design, speech-to-text and LLM " +
+                "benchmarks, and the LLM extraction pipeline",
         },
         assets: {},
         reflection: "",
