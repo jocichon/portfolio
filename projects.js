@@ -535,20 +535,137 @@ const PROJECTS = [
     },
     {
         id: "gamily",
-        title: "Gamily",
-        summary: "Tournament management platform built with Spring Boot and MySQL.",
+        title: "Gamily: Game-Night Tournament App",
+        summary:
+            "A mobile-first app for hosting game-night tournaments. It began " +
+            "as a Spring Boot REST backend and was redesigned in an HCI " +
+            "course through testing with eight users, annotated wireframes, " +
+            "and a clickable prototype of every screen.",
+        overview: [
+            "Gamily (games + family) helps the host of a small gathering run " +
+                "\"minute-to-win-it\" style tournaments. The host creates a " +
+                "tournament, chooses games, invites players, and keeps time " +
+                "and score. Players have profiles with a game name and a " +
+                "history of the tournaments they've played.",
+            "The project started in a Java / Spring Boot course as a REST " +
+                "backend for games and tournaments, with a layered design of " +
+                "models, repositories, services, and controllers, Spring Data " +
+                "JPA, and Thymeleaf views.",
+            "In a human-computer interaction course, I built a static " +
+                "front-end prototype and tested it with eight users aged 17 " +
+                "to 50 through live demos and interviews, followed by a " +
+                "survey. Their feedback asked for clearer navigation and " +
+                "onboarding, stronger contrast, simpler layouts, and a " +
+                "mobile-friendly design. That led to a page map and annotated " +
+                "high-fidelity mobile wireframes: section tabs on long forms, " +
+                "game-time estimates the host can adjust, a running total for " +
+                "the whole tournament, and separate forms for three game " +
+                "types (Minute-to-Win-It, Challenge, and Score-Keeping).",
+            "The interactive prototype implements every wireframed screen in " +
+                "the browser with sample data: profiles, tournaments, and " +
+                "games, including creating and editing each.",
+        ],
         categories: ["Applications"],
         start: "",
         end: "",
-        role: "",
-        contribution: "",
-        technologies: ["Java", "Spring Boot", "MySQL"],
-        methods: [],
-        deliverables: [],
-        assets: {
-            images: [{ src: "images/gamily-placeholder.png", alt: "Gamily screenshot" }],
+        role: "Designer and Developer",
+        contribution:
+            "Solo project. I wrote the Spring Boot backend, ran the user " +
+            "testing and survey, and designed the page map, wireframes, and " +
+            "screen components that the interactive prototype implements.",
+        technologies: [
+            "Java",
+            "Spring Boot",
+            "Spring Data JPA",
+            "Thymeleaf",
+            "H2",
+            "HTML",
+            "CSS",
+            "JavaScript",
+        ],
+        methods: [
+            "User Testing",
+            "Surveys",
+            "Wireframing",
+            "Prototyping",
+            "Mobile-First Design",
+            "REST API Design",
+        ],
+        deliverables: [
+            {
+                label: "Interactive prototype",
+                href: "https://jocichon.github.io/gamily/prototypes/interactive/",
+            },
+            {
+                label: "Annotated wireframes (PDF)",
+                href: "https://github.com/jocichon/gamily/blob/main/docs/design/Gamily_Wireframes.pdf",
+            },
+            {
+                label: "Mid-semester prototype and user testing report (PDF)",
+                href: "https://github.com/jocichon/gamily/blob/main/docs/reports/Mid-Semester_Prototype.pdf",
+            },
+            {
+                label: "Final reflection (PDF)",
+                href: "https://github.com/jocichon/gamily/blob/main/docs/reports/Final_Reflection.pdf",
+            },
+        ],
+        thumbnail: {
+            src: "images/gamily/prototype-thumb.webp",
+            alt: "Gamily prototype screens: create tournament, home, and a " +
+                "game profile",
         },
-        reflection: "",
-        notes: "",
+        headerImage: {
+            src: "images/gamily/prototype-screens.webp",
+            alt: "Five Gamily prototype screens: home, create tournament with " +
+                "invited players and game times, games list, game profile, " +
+                "and player profile",
+        },
+        assets: {
+            images: [
+                {
+                    src: "images/gamily/wireframe-page-map.webp",
+                    alt: "Hand-drawn page map of Gamily's screens and how they connect",
+                    caption: "Page map",
+                },
+                {
+                    src: "images/gamily/wireframe-create-tournament.webp",
+                    alt: "Annotated wireframe of the create-tournament screen",
+                    caption: "Create tournament, annotated",
+                },
+                {
+                    src: "images/gamily/wireframe-game-types.webp",
+                    alt: "Annotated wireframes of the three game-type forms",
+                    caption: "Game-type forms",
+                },
+                {
+                    src: "images/gamily/wireframe-next-steps.webp",
+                    alt: "Handwritten next steps and feature wish list",
+                    caption: "Next steps",
+                },
+            ],
+        },
+        code: {
+            repo: "https://github.com/jocichon/gamily",
+            demo: "https://jocichon.github.io/gamily/prototypes/interactive/",
+            demoLabel: "Try the interactive prototype",
+        },
+        reflection: [
+            "Developing Gamily was as much an exercise in navigating my own " +
+                "mindset as it was in writing code or designing a front end. " +
+                "I had two kinds of users, players and tournament hosts, " +
+                "while also playing designer and developer, and each role " +
+                "pulled in a different direction.",
+            "This taught me that creating an application is less about neat " +
+                "separation of concerns and more about negotiating constant " +
+                "tension. Developers want elegant, minimal solutions; " +
+                "database managers want consistency; designers want rich, " +
+                "effortless experiences. Each perspective is valid, and the " +
+                "negotiation between constraints and possibilities is what " +
+                "defines meaningful user interaction.",
+        ],
+        notes:
+            "Started in a Java / Spring Boot course at Green River College; " +
+            "redesigned in CS 5340 Human-Computer Interaction, Northeastern " +
+            "University, Summer 2025.",
     },
 ];
