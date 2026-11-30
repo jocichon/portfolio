@@ -573,13 +573,7 @@ const PROJECTS = [
         code: {
             repo: "https://github.com/jocichon/cichon-cv-tutorials/tree/main/median-filter",
         },
-        decisions: [
-            "The tutorial focuses on explaining the algorithm clearly to " +
-                "someone else, not only on how it works.",
-            "I added the interactive tool because seeing pixel " +
-                "neighborhoods update in real time makes sliding windows and " +
-                "local computations far more intuitive.",
-        ],
+        decisions: "",
         notes: "",
     },
     {
