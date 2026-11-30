@@ -620,14 +620,12 @@ const PROJECTS = [
             },
         ],
         thumbnail: {
-            src: "images/filters-to-cnns/gabor-thumb.webp",
-            alt: "Illustration of a Gabor filter: a sine wave combined with a " +
-                "Gaussian envelope",
+            src: "images/filters-to-cnns/stick-figure-thumb.webp",
+            alt: "Stick figure thinking about edge, line, and noise filters",
         },
         headerImage: {
-            src: "images/filters-to-cnns/06-visual-cortex-hierarchy.webp",
-            alt: "Illustration of the visual cortex hierarchy from the retina " +
-                "through V1, V2, and V4 to the inferotemporal cortex",
+            src: "images/filters-to-cnns/03-classical-limitations.webp",
+            alt: "Illustration of the limits of hand-crafted filters for recognizing objects",
         },
         assets: {
             images: [
@@ -637,9 +635,10 @@ const PROJECTS = [
                     caption: "Hand-crafted filters",
                 },
                 {
-                    src: "images/filters-to-cnns/03-classical-limitations.webp",
-                    alt: "Illustration of the limits of hand-crafted filters for recognizing objects",
-                    caption: "Limits of hand-crafted filters",
+                    src: "images/filters-to-cnns/06-visual-cortex-hierarchy.webp",
+                    alt: "Illustration of the visual cortex hierarchy from the retina " +
+                        "through V1, V2, and V4 to the inferotemporal cortex",
+                    caption: "Visual cortex hierarchy",
                 },
                 {
                     src: "images/filters-to-cnns/07-how-cnns-learn.webp",
