@@ -569,11 +569,7 @@ const PROJECTS = [
         start: "2024-04",
         end: "present",
         role: "Creator, Designer, and Developer",
-        contribution:
-            "Gamily is my own project, which I've developed on and off since " +
-            "April 2024. I conceived it and carried it through every stage: " +
-            "the Spring Boot backend, user research and testing, the page " +
-            "map and wireframes, and the prototypes.",
+        contribution: "Solo project.",
         technologies: [
             "Java",
             "Spring Boot",
