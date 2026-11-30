@@ -74,24 +74,78 @@ const PROJECTS = [
             "structured, reviewable patient data. The system transcribes " +
             "audio, extracts clinical events with an LLM, and generates shift " +
             "handover summaries, with the nurse confirming results at each step.",
+        overview: [
+            "ICU nurses spend about 17.5% of a shift in the electronic " +
+                "health record, roughly 2.1 hours of a 12-hour shift, with " +
+                "documentation the largest share. AI4HC is a prototype " +
+                "assistant that lets nurses speak their observations instead " +
+                "of typing them, then turns that speech into structured, " +
+                "reviewable patient data and shift handover summaries.",
+            "A nurse records an observation in the mobile app. The audio is " +
+                "stored and transcribed with AWS Transcribe, and Claude Haiku " +
+                "4.5 on AWS Bedrock extracts typed clinical events with " +
+                "confidence scores. Events are stored in PostgreSQL, and a " +
+                "summary service generates time-bounded handover summaries. " +
+                "RabbitMQ connects the stages asynchronously, and the full " +
+                "platform runs as Docker Compose services, with an AWS " +
+                "deployment architecture designed for the next phase.",
+            "The system keeps clinicians in control. The nurse reviews the " +
+                "transcript and confirms the extracted events, and those " +
+                "user-validated events, not the raw transcript, are the " +
+                "canonical source of truth. Key choices were recorded as " +
+                "architecture decision records, including the speech-to-text " +
+                "service (AWS Transcribe and Whisper benchmarked on clinical " +
+                "narration with hospital noise, scored on word error rate and " +
+                "medical keyword recall), the LLM, the event system, and the " +
+                "frontend platform.",
+        ],
         categories: ["Applications", "NLP", "Machine Learning"],
-        start: "",
+        start: "2026-02",
         end: "2026-04",
-        role: "",
+        role: "Project Manager",
         contribution:
-            "Built by an 11-person graduate team; I led sprint planning, " +
-            "architecture decision records, GitHub workflows, " +
-            "cross-component integration, and the showcase poster.",
+            "Project manager for an 11-person graduate team, leading the " +
+            "project from kickoff to final integration. I wrote the vision " +
+            "statement and consolidated the epics; set up the repository " +
+            "structure, branch workflow, and documentation standards; " +
+            "introduced the ADR process; and ran sprint planning in GitHub " +
+            "Projects. I coordinated integration across the frontend, " +
+            "backend, speech, and LLM teams, reviewed and merged pull " +
+            "requests through the final end-to-end integration, and produced " +
+            "the Sprint 1 presentation and the showcase poster.",
         technologies: [
             "React Native",
+            "Expo",
+            "TypeScript",
             "Spring Boot",
+            "Python",
             "RabbitMQ",
-            "AWS Transcribe",
-            "Claude Haiku 4.5 on AWS Bedrock",
             "PostgreSQL",
+            "AWS Transcribe",
+            "Amazon S3",
+            "Claude Haiku 4.5 on AWS Bedrock",
+            "Docker",
         ],
-        methods: ["Project Management", "Agile Methodologies"],
+        methods: [
+            "Project Management",
+            "Agile Methodologies",
+            "Architecture Decision Records",
+            "Human-in-the-Loop Design",
+        ],
         deliverables: [{ label: "Showcase poster" }],
+        thumbnail: {
+            src: "images/ai4hc/context-diagram-thumb.webp",
+            alt: "AI4HC context diagram: a healthcare provider records " +
+                "observations and requests summaries; the assistant connects " +
+                "to speech-to-text, object storage, and an identity provider",
+        },
+        headerImage: {
+            src: "images/ai4hc/deployment-architecture.webp",
+            alt: "AI4HC deployment architecture on AWS: mobile app, load " +
+                "balancer, API gateway, ingestion, STT and extraction workers " +
+                "connected by RabbitMQ, Amazon Transcribe, Amazon Bedrock, " +
+                "summary and patient data services, and PostgreSQL",
+        },
         assets: {},
         reflection: "",
         notes:
