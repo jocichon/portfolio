@@ -226,14 +226,16 @@ const PROJECTS = [
             },
         ],
         thumbnail: {
-            src: "images/mirror-or-self-portrait/poster-thumb.webp",
-            alt: "Mirror or Self-Portrait research poster",
+            src: "images/mirror-or-self-portrait/framework-thumb.webp",
+            alt: "Mirror or Self-Portrait framework matrix",
         },
         headerImage: {
-            src: "images/mirror-or-self-portrait/poster.webp",
-            alt: "Mirror or Self-Portrait research poster: motivation, the " +
-                "two-axis framework with its four quadrants, methodology, " +
-                "and project phases",
+            src: "images/mirror-or-self-portrait/framework.webp",
+            alt: "Mirror or Self-Portrait framework matrix: a Mirror vs. " +
+                "Self-Portrait axis crossed with a Checklist vs. Situated " +
+                "ethics axis, giving four quadrants (Mitigation Framing, " +
+                "Sociotechnical Reflection, Responsible Design, and Ethics " +
+                "as Construction), each with example quotes and its pattern",
         },
         assets: {},
         code: {
